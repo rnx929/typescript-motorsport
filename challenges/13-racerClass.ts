@@ -11,7 +11,6 @@ class Racer {
         if (championshipPoints < 0) {
             throw new Error("Point can't be negative");
         };
-
         this.id = id;
         this.name = name;
         this.team = team;
@@ -52,6 +51,7 @@ class Racer {
 //Racer Object
 const racer1 = new Racer(77, "Alec", "TF Sport", 51);
 const racer2 = new Racer(21, "Graham", "Jota Sport", 34);
+const racer3 = new Racer(33, "Jack", "United Autosport", 54);
 
 //Dynamic points adjusted
 racer1.addPoints(12);
@@ -62,6 +62,7 @@ try {
     console.log("Operation failed:", error);
 };
 
+
 try {
     racer2.deductPoint(22);
 } catch (error) {
@@ -69,6 +70,13 @@ try {
 };
 
 
+try {
+    racer3.deductPoint(55);
+} catch (error) {
+    console.log("Negative Point Not Allowed", error);
+};
+
 //Display racer info
 console.log(racer1.getRacerinfo());
 console.log(racer2.getRacerinfo());
+console.log(racer3.getRacerinfo());
